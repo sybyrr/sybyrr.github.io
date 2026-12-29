@@ -1,0 +1,11 @@
+{{- define "main" }}
+{{- with .Resources.GetMatch "*.pdf" }}
+<div class="cv-bar"><a href="{{ .RelPermalink }}">Open the PDF</a></div>
+<iframe class="cv-viewer" src="{{ .RelPermalink }}#navpanes=0&view=FitH" title="CV of Minjae Jin (PDF)"></iframe>
+{{- end }}
+<div class="cv-pages">
+  {{- range .Resources.Match "page-*.png" }}
+  <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="CV, {{ .Name | strings.TrimSuffix ".png" }}" loading="lazy">
+  {{- end }}
+</div>
+{{- end }}

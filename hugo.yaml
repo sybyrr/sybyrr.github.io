@@ -1,0 +1,55 @@
+baseURL: https://sybyrr.github.io/
+title: Minjae Jin
+locale: en
+theme: PaperMod
+enableRobotsTXT: true
+hasCJKLanguage: true
+pagination:
+  pagerSize: 20
+
+taxonomies:
+  category: categories
+  tag: tags
+
+menus:
+  main:
+    - { name: Home, pageRef: /, weight: 1 }
+    - { name: Projects, pageRef: /projects, weight: 2 }
+    - { name: Blog, pageRef: /blog, weight: 3 }
+    - { name: CV, pageRef: /cv, weight: 4 }
+
+params:
+  author: Minjae Jin
+  description: Minjae Jin is a data science student at Korea University who is interested in robot learning.
+  mainSections: [blog]
+  defaultTheme: auto
+  hideAuthor: true
+  ShowReadingTime: true
+  ShowCodeCopyButtons: true
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  CanonicalLinkText: First published on
+  homeInfoParams:
+    Title: Minjae Jin
+    Content: |-
+      I am a data science student at Korea University. I am currently interested in robot learning.
+
+      I also write [study notes and paper reviews](/blog/) in Korean.
+  socialIcons:
+    - { name: email, title: "jminjaayi@gmail.com", url: "mailto:jminjaayi@gmail.com" }
+    - { name: github, title: GitHub, url: "https://github.com/sybyrr" }
+    - { name: cv, title: CV, url: "/cv/" }
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true      # posts from velog contain <p align="center"><img …></p>
+      hardWraps: true   # velog and Notion show a single line break as a line break
+    extensions:
+      passthrough:      # keep LaTeX away from the Markdown parser; layouts/_markup/render-passthrough.html draws it
+        enable: true
+        delimiters:
+          block: [["$$", "$$"], ['\[', '\]']]
+          inline: [["$", "$"], ['\(', '\)']]
+  highlight:
+    noClasses: false

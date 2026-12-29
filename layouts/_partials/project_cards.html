@@ -1,0 +1,15 @@
+<div class="project-cards">
+  {{- range . }}
+  <a class="project-card" href="{{ .RelPermalink }}">
+    {{- with .Resources.Get "cover.png" }}
+    {{- $img := .Fill "720x450 Center webp q85" }}
+    <img src="{{ $img.RelPermalink }}" width="720" height="450" alt="" loading="lazy" decoding="async">
+    {{- end }}
+    <div class="project-card-text">
+      <h3>{{ .LinkTitle }}</h3>
+      <p>{{ .RawSummary }}</p>
+      <span class="project-card-meta">{{ .Params.kind }} · {{ .Params.period }}</span>
+    </div>
+  </a>
+  {{- end }}
+</div>

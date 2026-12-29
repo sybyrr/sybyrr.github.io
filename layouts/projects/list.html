@@ -1,0 +1,7 @@
+{{- define "main" }}
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
+</header>
+{{ partial "project_cards.html" .RegularPages.ByWeight }}
+{{- end }}
