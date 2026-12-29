@@ -1,6 +1,6 @@
 ---
 title: "Imitation Learning (3)"
-date: 2026-06-13
+date: 2026-06-13T23:26:02+09:00
 categories: ["강화학습"]
 tags: []
 summary: "지금까지 다뤘던 Behavior Cloning과 DAgger는 모두 expert의 label을 단순히 베끼는 방식으로 학습했습니다. 그래서 expert의 행동을 단순히 따라할 뿐 '왜' 그 행동을 하는지는 모릅니다. 오늘은 expert의 state, action…"

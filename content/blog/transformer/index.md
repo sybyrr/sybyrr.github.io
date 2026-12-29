@@ -1,6 +1,6 @@
 ---
 title: "[논문 리뷰] Transformer : ChatGPT는 Transformer로 만들어졌죠."
-date: 2026-01-31
+date: 2026-01-31T23:12:31+09:00
 categories: ["논문 리뷰"]
 tags: []
 summary: "현재 딥러닝의 흐름을 만들었다고 봐도 과언이 아닌 Transformer 모델의 구조를 처음 발표한 Google Brain 팀의 논문입니다. 당시에는 Machine Translation task를 해결하기 위해 제시한 구조였는데, 이렇게까지 큰 파장을 불러올 줄은 몰랐을 겁니다.…"

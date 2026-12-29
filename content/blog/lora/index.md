@@ -1,6 +1,6 @@
 ---
 title: "[논문 리뷰] LoRA : Low-Rank Adaptation of Large Language Models"
-date: 2026-04-28
+date: 2026-04-28T15:59:15+09:00
 categories: ["논문 리뷰"]
 tags: []
 summary: "논문이 나왔을 시점에는 이미 GPT-3와 같은 large language model들이 few-shot prompting만으로도 좋은 성능을 보이고 있었습니다. 다만 이런 모델들은 train set에서 본 적이 없는 task에는 기대에 미치지 못하는 성능을 보입니다. 사람들이…"
@@ -81,7 +81,7 @@ $BA$ matrix 자체는 $W_0$와 동일한 크기를 가지지만, rank가 1~4로 
 저자들은 다음 2가지 질문을 던짐으로써 LoRA가 full fine-tuning의 일반화라고 주장합니다.
 
 >1) Do we need to fine-tune all the parameters? ( = 어느 weight matrix에 adapter을 붙일 것인가?)
-2) How expressive should the matrix updates be in terms of matrix rank? ( = rank r을 어떻게 설정할 것인가?)
+> 2) How expressive should the matrix updates be in terms of matrix rank? ( = rank r을 어떻게 설정할 것인가?)
 
 fine-tuning을 다음과 같이 좌표평면으로 표현하겠습니다. 1번 질문은 y축으로, 2번 질문을 x축으로 표현했습니다.
 

@@ -29,6 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 BLOG = ROOT / "content" / "blog"
+KST = dt.timezone(dt.timedelta(hours=9))
 EXTENSIONS = {"image/png": "png", "image/jpeg": "jpg", "image/gif": "gif", "image/webp": "webp", "image/svg+xml": "svg"}
 
 CODE = r"^(?P<fence>`{3,}|~{3,})[^\n]*\n.*?^(?P=fence)[ \t]*$|`[^`\n]+`"
@@ -53,7 +54,8 @@ def from_velog(url: str) -> dict:
     post = (json.loads(raw).get("data") or {}).get("post")
     if not post:
         raise SystemExit(f"velog returned no post for {url}: {raw[:300].decode(errors='replace')}")
-    return {"title": post["title"].strip(), "body": post["body"], "date": post["released_at"][:10], "tags": post["tags"] or [],
+    released = dt.datetime.fromisoformat(post["released_at"].replace("Z", "+00:00"))  # the time keeps posts of one day in order
+    return {"title": post["title"].strip(), "body": post["body"], "date": released.astimezone(KST).isoformat(timespec="seconds"), "tags": post["tags"] or [],
             "category": ((post["series"] or {}).get("name") or "").strip(), "canonical": url}
 
 
@@ -163,6 +165,23 @@ def bold(text: str) -> str:
     return re.sub("\ue000(\\d+)\ue001", lambda m: held[int(m[1])], text)
 
 
+def quotes(text: str) -> str:
+    """Keep formulas and numbered lists that start in a quote inside the quote."""
+    code = [m.span() for m in re.finditer(CODE, text, re.S | re.M)]
+
+    def one_line(m: re.Match) -> str:  # otherwise the > of the next line becomes part of the formula
+        if any(a <= m.start() < b for a, b in code):
+            return m[0]
+        return m[1] + " ".join(re.sub(r"^[ \t]*>[ \t]?", "", line).strip() for line in m[2].split("\n"))
+
+    text = re.sub(r"^([ \t]*>[ \t]*)(\$\$.+?\$\$)", one_line, text, flags=re.S | re.M)
+    lines = text.split("\n")
+    for i in range(1, len(lines)):
+        if re.match(r">[ \t]*\d+[.)] ", lines[i - 1]) and re.match(r"\d+[.)] ", lines[i]):
+            lines[i] = "> " + lines[i]
+    return "\n".join(lines)
+
+
 def localise_images(text: str, folder: Path, captions: bool) -> str:
     """Download every image next to the post and point the post at the copy."""
     names: dict[str, str] = {}
@@ -228,6 +247,7 @@ def check(slug: str) -> bool:
 def summary(text: str, limit: int = 160) -> str:
     """The first plain sentences of the post, for the list and for search engines. Formulas cannot be shown there."""
     text = re.sub(CODE, "", text, flags=re.S | re.M)
+    text = re.sub(r"^#{1,6} .*$|<br\s*/?>", "\n\n", text, flags=re.M)
     words = ""
     for block in re.split(r"\n\s*\n", text):
         block = block.strip()
@@ -235,8 +255,8 @@ def summary(text: str, limit: int = 160) -> str:
             continue
         words += " " + re.sub(r"[*_`]|<[^>]+>", "", re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", " ".join(block.split())))
         if len(words) > limit:
-            return words[:limit].rsplit(" ", 1)[0].strip() + "…"
-    return words.strip()
+            return " ".join(words.split())[:limit].rsplit(" ", 1)[0].strip() + "…"
+    return " ".join(words.split())
 
 
 def write(post: dict, args: argparse.Namespace) -> None:
@@ -258,7 +278,7 @@ def write(post: dict, args: argparse.Namespace) -> None:
 
     with tempfile.TemporaryDirectory() as tmp:  # the old post stays until every image has arrived
         source = post["body"].replace("\r\n", "\n").strip()
-        body = localise_images(bold(source), Path(tmp), captions=args.source == "notion")
+        body = localise_images(quotes(bold(source)), Path(tmp), captions=args.source == "notion")
         if count_source(source) != count_source(body):
             raise SystemExit(f"conversion changed the post: {count_source(source)} -> {count_source(body)}")
         folder.mkdir(parents=True, exist_ok=True)
