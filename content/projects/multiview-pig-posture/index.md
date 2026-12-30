@@ -1,7 +1,7 @@
 ---
 title: Multi-view Pig Posture Recognition
 linkTitle: Multi-view Pig Posture Recognition
-summary: We trained a model that classifies pig postures in images from barn cameras it never saw during training. The Kaggle macro-F1 rose from 0.513 to 0.792.
+summary: We trained a model that classifies the posture of pigs in barn camera images. The goal is for the model to work on images from cameras it never saw during training.
 description: The model classifies pig postures in images from cameras it never saw during training
 weight: 5
 kind: Team project

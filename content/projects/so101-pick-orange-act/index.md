@@ -1,16 +1,16 @@
 ---
-title: Robot Pick-and-Place with Imitation Learning
-linkTitle: Robot Pick-and-Place with Imitation Learning
-summary: We trained policies that move three oranges onto a plate with an SO-101 robot arm. The success rate in simulation rose from 62.0% to 94.3%.
+title: Robot Pick-and-Place with Imitation Learning in Simulation
+linkTitle: Robot Pick-and-Place with Imitation Learning in Simulation
+summary: In simulation, we trained policies that move three oranges onto a plate with an SO-101 robot arm. The project won 2nd place at the Fall 2026 AIKU Conference.
 description: An SO-101 robot arm moves three oranges onto a plate in Isaac Sim
 weight: 1
 kind: Team project
-period: Sep. 2026 – present
+period: Sep. – Dec. 2026
 hideMeta: true
 tags: [Imitation Learning, ACT, Isaac Sim, LeRobot]
 ---
 
-**Team project** | AIKU × HandS, Korea University | Sep. 2026 – present | 2nd place, Fall 2026 AIKU Conference
+**Team project** | AIKU × HandS, Korea University | Sep. – Dec. 2026 | 2nd place, Fall 2026 AIKU Conference
 
 [Code](https://github.com/sybyrr/so101-pick-orange-act) | [README](https://github.com/sybyrr/so101-pick-orange-act/blob/main/README.en.md)
 
@@ -37,4 +37,4 @@ student.webp | The Student, a single policy, moves all three oranges
 | **Teacher** (two policies) | **94.3%** | 283 / 300 |
 | **Student** (one policy) | **93.0%** | 93 / 100 |
 
-We measured all of these results in simulation. The transfer to the real robot is still in progress.
+This project covers only simulation, and we measured all of these results there. The transfer to the real robot (sim-to-real) will be a separate project.

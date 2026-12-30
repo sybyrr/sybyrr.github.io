@@ -1,7 +1,7 @@
 ---
 title: Humanizing LLM-Generated Korean Text
 linkTitle: Humanizing LLM-Generated Korean Text
-summary: We trained a small model that rewrites AI-written Korean text to read like human writing. Two detectors classified 79.6% and 71.3% of the rewritten news articles as human-written.
+summary: We trained a small language model that rewrites AI-generated Korean text in a more human-like style. The project won 2nd prize in the AIKU Summer 2026 Projects.
 description: A 124M-parameter model rewrites AI-written Korean text to read like human writing
 weight: 4
 kind: Team project
