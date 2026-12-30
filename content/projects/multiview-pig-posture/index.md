@@ -1,5 +1,6 @@
 ---
 title: Multi-view Pig Posture Recognition
+date: 2026-12-30
 linkTitle: Multi-view Pig Posture Recognition
 summary: We trained a model that classifies the posture of pigs in barn camera images. The goal is for the model to work on images from cameras it never saw during training.
 description: The model classifies pig postures in images from cameras it never saw during training

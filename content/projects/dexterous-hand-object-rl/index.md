@@ -1,5 +1,6 @@
 ---
 title: Dexterous Hand-Object Manipulation with Reinforcement Learning
+date: 2026-12-30
 linkTitle: Dexterous Hand-Object Manipulation with RL
 summary: I trained PPO policies that let a robot hand grasp and move objects by following recorded human motion.
 description: A robot hand follows recorded human motion in Isaac Lab

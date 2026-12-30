@@ -1,5 +1,6 @@
 ---
 title: Hierarchical Multi-Label Text Classification without Labels
+date: 2026-12-30
 linkTitle: Hierarchical Text Classification without Labels
 summary: I classified Amazon product reviews into 531 classes without any labeled reviews. After the course ended, I rebuilt the pipeline, and its score passed the first-place score at the course deadline.
 description: The model classifies Amazon product reviews into 531 classes without any labeled reviews

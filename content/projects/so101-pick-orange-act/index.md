@@ -1,5 +1,6 @@
 ---
 title: Robot Pick-and-Place with Imitation Learning in Simulation
+date: 2026-12-30
 linkTitle: Robot Pick-and-Place with Imitation Learning in Simulation
 summary: In simulation, we trained policies that move three oranges onto a plate with an SO-101 robot arm. The project won 2nd place at the Fall 2026 AIKU Conference.
 description: An SO-101 robot arm moves three oranges onto a plate in Isaac Sim

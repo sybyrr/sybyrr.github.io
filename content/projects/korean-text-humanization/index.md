@@ -1,5 +1,6 @@
 ---
 title: Humanizing LLM-Generated Korean Text
+date: 2026-12-30
 linkTitle: Humanizing LLM-Generated Korean Text
 summary: We trained a small language model that rewrites AI-generated Korean text in a more human-like style. The project won 2nd prize in the AIKU Summer 2026 Projects.
 description: A 124M-parameter model rewrites AI-written Korean text to read like human writing
