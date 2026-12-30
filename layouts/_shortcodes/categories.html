@@ -1,0 +1,5 @@
+<ul class="category-links">
+  {{- range site.Taxonomies.categories.ByCount }}
+  <li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} <sup>{{ .Count }}</sup></a></li>
+  {{- end }}
+</ul>

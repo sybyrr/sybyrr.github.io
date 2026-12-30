@@ -1,0 +1,11 @@
+{{- /* {{< gallery >}} file | caption (one per line) {{< /gallery >}} : images side by side */ -}}
+<div class="gallery">
+  {{- range split (trim .Inner "\n ") "\n" }}
+  {{- $parts := split . "|" }}
+  {{- $file := trim (index $parts 0) " " }}
+  {{- $caption := trim (index $parts 1) " " }}
+  {{- with $.Page.Resources.Get $file }}
+  <figure><img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $caption }}" loading="lazy" decoding="async"><figcaption>{{ $caption }}</figcaption></figure>
+  {{- else }}{{ errorf "gallery: %s not found in %s" $file $.Page.File.Path }}{{ end }}
+  {{- end }}
+</div>

@@ -1,0 +1,19 @@
+{{- define "main" }}
+{{- partial "home_info.html" . }}
+
+<section class="home-section">
+  <h2><a href="{{ "projects/" | relURL }}">Projects</a></h2>
+  {{- with site.GetPage "/projects" }}{{ partial "project_cards.html" .RegularPages.ByWeight }}{{ end }}
+</section>
+
+{{- with site.GetPage "/blog" }}
+<section class="home-section">
+  <h2><a href="{{ .RelPermalink }}">Recent posts</a></h2>
+  <ul class="recent-posts">
+    {{- range first 5 .RegularPages.ByDate.Reverse }}
+    <li><a href="{{ .RelPermalink }}" lang="ko">{{ .LinkTitle }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time></li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+{{- end }}
