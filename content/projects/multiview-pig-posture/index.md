@@ -10,11 +10,12 @@ hideMeta: true
 tags: [Computer Vision, Domain Generalization, ConvNeXt V2]
 ---
 
-**Team project** (3 people) | COSE471 Data Science, Korea University | Mar. – Apr. 2026
+**Team project** · Mar. – Apr. 2026
+<small>COSE471 Data Science, Korea University</small>
 
 [Code](https://github.com/sybyrr/multiview-pig-posture) | [README](https://github.com/sybyrr/multiview-pig-posture/blob/main/README.en.md) | [Kaggle](https://www.kaggle.com/competitions/multi-view-pig-posture-recognition)
 
-The task is to classify a pig's posture into five classes from barn camera images. The training images and the test images come from different cameras, so the model has to work on viewing angles and brightness that it never saw during training. Our team raised the Kaggle macro-F1 from 0.513 with the baseline to 0.792 with the final model.
+The task is to classify a pig's posture into five classes from barn camera images. The training images and the test images come from different cameras, so the model has to work on viewing angles and brightness that it never saw during training. Our team raised the Kaggle macro-F1 from 0.513 with a ConvNeXt baseline to 0.792 with the final model.
 
 ![Top row: training images. Bottom row: test images. From left to right: lateral left, lateral right, sitting, standing, sternal](postures.jpg)
 
@@ -30,7 +31,7 @@ The task is to classify a pig's posture into five classes from barn camera image
 
 | Model | Kaggle macro-F1 |
 |---|:---:|
-| Baseline | 0.513 |
+| Baseline (ConvNeXt, random split) | 0.513 |
 | New baseline (validation on separate cameras, 60 extra images, weighted sampling, flips) | 0.636 |
 | Three-stage model (ConvNeXt V2) | 0.709 |
 | **Final model** (five models, averaged predictions, brightness augmentation) | **0.792** |

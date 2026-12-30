@@ -10,7 +10,8 @@ hideMeta: true
 tags: [NLP, Weak Supervision, Text Classification]
 ---
 
-**Individual project** | DATA304 Big Data Analysis, Korea University | Nov. – Dec. 2025, rebuilt Nov. – Dec. 2026
+**Individual project** · Nov. – Dec. 2025, Nov. – Dec. 2026
+<small>DATA304 Big Data Analysis, Korea University</small>
 
 [Code](https://github.com/sybyrr/hierarchical-multi-label-text-classification) | [README](https://github.com/sybyrr/hierarchical-multi-label-text-classification/blob/main/README.en.md) | [Kaggle](https://www.kaggle.com/competitions/big-data-analysis-final-project)
 
@@ -20,10 +21,10 @@ The task is to classify Amazon product reviews into 531 classes without any labe
 
 ## Approach
 
-1. A pretrained NLI model reads each review and creates the initial labels.
-2. I compare the embedding of each review with the embeddings of the classes and correct the labels.
-3. A model trained on one set of reviews labels the other set. Each model labels only reviews that it was not trained on, so it does not simply repeat the errors it has learned.
-4. I train a single BERT classifier on the corrected labels.
+1. A pretrained NLI model reads each review and chooses the classes that match it best. These classes become the initial labels.
+2. An embedding model converts each review and the text collected for each class (its name, keywords, and example reviews) into vectors. The label of each review is then changed to the classes with the most similar vectors.
+3. The reviews are divided into two sets. A model trained on one set predicts new labels for the other set, and then the two sets switch roles. Because no model labels the reviews it was trained on, the errors in the labels are less likely to be repeated.
+4. A single BERT classifier is trained on the improved labels and makes the final predictions.
 
 ## Results
 
