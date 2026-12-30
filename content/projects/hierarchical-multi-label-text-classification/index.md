@@ -1,7 +1,7 @@
 ---
 title: Hierarchical Multi-Label Text Classification without Labels
 linkTitle: Hierarchical Text Classification without Labels
-summary: I classified Amazon product reviews into 531 classes without any labeled reviews. The Kaggle private score rose from 0.360 to 0.745.
+summary: I classified Amazon product reviews into 531 classes without any labeled reviews. After the course ended, I rebuilt the pipeline, and its score passed the first-place score at the course deadline.
 description: The model classifies Amazon product reviews into 531 classes without any labeled reviews
 weight: 3
 kind: Individual project
